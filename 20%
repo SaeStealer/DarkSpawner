@@ -1,0 +1,24 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local plantFolder = ReplicatedStorage:WaitForChild("PlantPrefabs")
+local spawnArea = workspace:WaitForChild("SpawnArea")
+
+local numberOfPlants = 10
+
+local function getRandomPositionInArea(area)
+	local size = area.Size
+	local position = area.Position
+
+	local x = position.X + math.random(-size.X/2, size.X/2)
+	local z = position.Z + math.random(-size.Z/2, size.Z/2)
+	local y = position.Y + size.Y/2
+
+	return Vector3.new(x, y, z)
+end
+
+local function spawnPlants()
+	for i = 1, numberOfPlants do
+		local plantOptions = plantFolder:GetChildren()
+		local randomPlant = plantOptions[math.random(1, #plantOptions)]:Clone()
+
+		local randomPosition = getRandomPositionInArea(spawnArea)
+		randomPlant:PivotTo(CFrame
